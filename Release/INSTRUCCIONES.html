@@ -145,6 +145,15 @@
 <section class="card" id="empezar">
   <h2>¿Por dónde empiezo?</h2>
   <p>Necesitas <b>Windows 10 u 11 de 64 bits</b>. La app solo <b>mide</b>: no acelera la conexión, no toca el juego (ni memoria, ni archivos, ni opciones de lanzamiento) y no pide cuentas ni claves. Los datos se quedan en tu equipo.</p>
+  <div class="expect" style="padding:14px 16px">
+    <b style="font-size:1.08rem">La forma más fácil: doble clic en <code>INSTALAR.bat</code></b>
+    <ol style="margin:8px 0 4px; padding-left:20px">
+      <li>Haz doble clic en <code>INSTALAR.bat</code> (en la carpeta <code>Release</code>).</li>
+      <li>Si Windows muestra "Windows protegió su PC": <b>Más información → Ejecutar de todas formas</b>.</li>
+      <li>Espera. El script descarga la última versión desde GitHub, la instala y abre la app.</li>
+    </ol>
+    <span class="muted">Si todavía no hay una versión publicada, el script instala solo lo necesario para compilar (Visual Studio Build Tools, Rust y Node.js, ~6 GB). Luego compila e instala la app. Eso tarda 30–60 minutos la primera vez, y Windows puede pedir permiso de administrador. Si prefieres hacerlo a mano, sigue la Opción A o la B.</span>
+  </div>
   <p>Mira qué hay en la carpeta <code>Release</code>:</p>
   <div class="choose">
     <a href="#instalar"><b>Veo una carpeta <code>instaladores\</code></b>Sigue la <u>Opción A</u>: instalar y listo (2 minutos).</a>
@@ -154,6 +163,7 @@
   <div class="tablewrap"><table>
     <tr><th>Archivo</th><th>Para qué sirve</th></tr>
     <tr><td><code>INSTRUCCIONES.html</code></td><td>Este documento</td></tr>
+    <tr><td><code>INSTALAR.bat</code> + <code>instalar.ps1</code></td><td>Instalador automático: descarga e instala todo con doble clic</td></tr>
     <tr><td><code>orion-netcontrol-v0.4.0-fuente.zip</code></td><td>Código fuente para compilar la app</td></tr>
     <tr><td><code>construir.ps1</code></td><td>Script que compila la app y deja los instaladores en <code>instaladores\</code></td></tr>
     <tr><td><code>instaladores\</code></td><td>Aparece después de compilar: <code>.msi</code>, <code>.exe</code> de instalación, <code>.exe</code> portable y <code>orion-cli.exe</code></td></tr>

@@ -6,10 +6,13 @@ Estado: **F0–F2** (núcleo de medición, CLI y app con Telemetría, Diagnósti
 
 ## Descargar y ejecutar (usuarios)
 
+**La forma más fácil:** descarga el instalador `*_x64-setup.exe` de la [última versión publicada](https://github.com/sergioparedesv/proyecto-orion-control/releases/latest) y ejecútalo. Otra opción es hacer doble clic en [`Release/INSTALAR.bat`](Release/INSTALAR.bat): descarga e instala la última versión. Si todavía no hay ninguna publicada, instala lo necesario (Build Tools, Rust y Node.js con `winget`), compila y luego instala.
+
 Todo lo necesario para obtener la app está en la carpeta [`Release/`](Release/):
 
 | Archivo | Para qué sirve |
 |---|---|
+| [`Release/INSTALAR.bat`](Release/INSTALAR.bat) | Instalador automático con doble clic (usa `instalar.ps1`) |
 | [`Release/INSTRUCCIONES.html`](Release/INSTRUCCIONES.html) | Guía paso a paso para instalar o compilar (ábrela en el navegador) |
 | [`Release/construir.ps1`](Release/construir.ps1) | Script que compila la app en Windows y deja los instaladores en `Release/instaladores/` |
 | [`Release/orion-netcontrol-v0.4.0-fuente.zip`](Release/orion-netcontrol-v0.4.0-fuente.zip) | Código fuente que usa el script |

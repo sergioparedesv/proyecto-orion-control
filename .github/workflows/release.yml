@@ -1,0 +1,78 @@
+name: release
+
+# Compila el instalador de Windows y lo publica en GitHub Releases.
+# - Automático al subir una etiqueta vX.Y.Z (git tag v0.4.1 && git push origin v0.4.1).
+# - Manual desde la pestaña Actions → release → Run workflow (usa la versión de tauri.conf.json).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: versión y etiqueta
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          $tag = if ('${{ github.ref_type }}' -eq 'tag') { '${{ github.ref_name }}' } else { "v$v" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "tag=$tag"   >> $env:GITHUB_OUTPUT
+
+      - name: dependencias del frontend
+        working-directory: ui
+        run: npm ci --no-audit --no-fund
+
+      - name: instalador (.exe NSIS y .msi)
+        run: npx --yes @tauri-apps/cli@2 build
+
+      - name: herramienta de consola
+        run: cargo build --release -p orion-cli
+
+      - name: reunir archivos
+        shell: pwsh
+        run: |
+          $out = New-Item -ItemType Directory -Force dist-release
+          Copy-Item target/release/bundle/nsis/*.exe $out
+          Copy-Item target/release/bundle/msi/*.msi  $out
+          Copy-Item target/release/orion-netcontrol.exe (Join-Path $out 'orion-netcontrol-portable.exe')
+          Copy-Item target/release/orion-cli.exe $out
+          Copy-Item Release/INSTALAR.bat, Release/instalar.ps1 $out
+          Get-ChildItem $out | Format-Table Name, Length
+
+      - name: publicar en Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ORION NetControl ${{ steps.ver.outputs.tag }}
+          files: dist-release/*
+          body: |
+            ## Cómo instalar (Windows 10/11, 64 bits)
+
+            **Más fácil:** descarga `ORION.NetControl_${{ steps.ver.outputs.version }}_x64-setup.exe` y ejecútalo.
+            Si Windows muestra "Windows protegió su PC", pulsa **Más información → Ejecutar de todas formas** (el instalador aún no está firmado).
+
+            | Archivo | Para qué |
+            |---|---|
+            | `*_x64-setup.exe` | Instalador recomendado |
+            | `*_x64_en-US.msi` | Instalador MSI (empresas / GPO) |
+            | `orion-netcontrol-portable.exe` | Ejecutar sin instalar |
+            | `orion-cli.exe` | Herramienta de consola para soporte técnico |
+            | `INSTALAR.bat` + `instalar.ps1` | Instalador automático: descarga e instala la última versión |
+
+            Guía completa: [`Release/INSTRUCCIONES.html`](https://github.com/${{ github.repository }}/blob/main/Release/INSTRUCCIONES.html)
