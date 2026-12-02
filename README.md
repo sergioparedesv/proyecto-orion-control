@@ -15,7 +15,7 @@ Todo lo necesario para obtener la app está en la carpeta [`Release/`](Release/)
 | [`Release/INSTALAR.bat`](Release/INSTALAR.bat) | Instalador automático con doble clic (usa `instalar.ps1`) |
 | [`Release/INSTRUCCIONES.html`](Release/INSTRUCCIONES.html) | Guía paso a paso para instalar o compilar (ábrela en el navegador) |
 | [`Release/construir.ps1`](Release/construir.ps1) | Script que compila la app en Windows y deja los instaladores en `Release/instaladores/` |
-| [`Release/orion-netcontrol-v0.4.0-fuente.zip`](Release/orion-netcontrol-v0.4.0-fuente.zip) | Código fuente que usa el script |
+| [`Release/orion-netcontrol-v0.4.1-fuente.zip`](Release/orion-netcontrol-v0.4.1-fuente.zip) | Código fuente que usa el script |
 
 Pasos rápidos en Windows 10/11 (64 bits), con Rust, Node.js LTS y Visual Studio Build Tools instalados:
 
@@ -24,7 +24,7 @@ cd C:\orion\Release
 powershell -ExecutionPolicy Bypass -File .\construir.ps1
 ```
 
-Luego ejecuta `Release\instaladores\ORION NetControl_0.4.0_x64-setup.exe`. Los detalles y la solución de problemas están en `INSTRUCCIONES.html`.
+Luego ejecuta `Release\instaladores\ORION NetControl_0.4.1_x64-setup.exe`. Los detalles y la solución de problemas están en `INSTRUCCIONES.html`.
 
 ## Estructura
 

@@ -1,4 +1,4 @@
-# ORION NetControl v0.4.0 — Instrucciones
+# ORION NetControl v0.4.1 — Instrucciones
 
 ORION NetControl mide tu conexión hacia tu router, tu proveedor de internet (ISP) y los servidores relay de Valve. Se diseñó para Dota 2, pero también sirve para otros juegos (ver [¿Sirve para otros juegos?](#sirve-para-otros-juegos)). Te dice si conviene buscar partida y dónde está el problema cuando la conexión va mal.
 
@@ -11,7 +11,7 @@ ORION NetControl mide tu conexión hacia tu router, tu proveedor de internet (IS
 | Archivo | Para qué sirve |
 |---|---|
 | `INSTRUCCIONES.md` | Este documento |
-| `orion-netcontrol-v0.4.0-fuente.zip` | Código fuente mínimo para compilar la app |
+| `orion-netcontrol-v0.4.1-fuente.zip` | Código fuente mínimo para compilar la app |
 | `construir.ps1` | Script que compila la app y deja el instalador en `instaladores\` |
 | `instaladores\` | Aparece después de compilar. Contiene el `.msi`, el `.exe` de instalación, un `.exe` portable y `orion-cli.exe` |
 
@@ -19,7 +19,7 @@ ORION NetControl mide tu conexión hacia tu router, tu proveedor de internet (IS
 
 ## Opción A — Ya tienes la carpeta `instaladores\`
 
-1. Abre `instaladores\` y ejecuta **`ORION NetControl_0.4.0_x64-setup.exe`** (o el `.msi`).
+1. Abre `instaladores\` y ejecuta **`ORION NetControl_0.4.1_x64-setup.exe`** (o el `.msi`).
 2. Si Windows muestra "Windows protegió su PC", pulsa **Más información → Ejecutar de todas formas**. Aparece porque el instalador todavía no está firmado.
 3. Abre **ORION NetControl** desde el menú Inicio.
 

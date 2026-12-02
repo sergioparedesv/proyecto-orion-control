@@ -6,7 +6,7 @@ members = ["crates/orion-engine", "crates/orion-probe", "crates/orion-cli", "src
 default-members = ["crates/orion-engine", "crates/orion-probe", "crates/orion-cli"]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.4.1"
 edition = "2021"
 license = "MIT"
 rust-version = "1.77"
